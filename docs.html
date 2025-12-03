@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentation - FlowGuard AI</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.svg" alt="FlowGuard AI Logo">
+                <span class="text-gradient">FlowGuard AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="docs.html" style="color: var(--accent-cyan);">Docs</a></li>
+                <li><a href="login.html" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div style="padding-top: 6rem; min-height: 100vh;">
+        <div class="container" style="max-width: 900px;">
+
+            <div class="text-center mb-4">
+                <h1 class="mb-3"><span class="text-gradient">Documentation</span></h1>
+                <p style="font-size: 1.125rem; color: var(--text-muted);">
+                    Learn how FlowGuard AI works and how to integrate with it
+                </p>
+            </div>
+
+            <!-- Overview -->
+            <section class="mb-4">
+                <div class="glass-card">
+                    <h2 class="mb-3">Overview</h2>
+                    <p style="margin-bottom: 1rem;">
+                        FlowGuard AI is a centralized unsafe URL storage and management system designed to work
+                        alongside external network analysis and machine learning components. This web application serves
+                        as the central repository for unsafe URLs detected by your security infrastructure.
+                    </p>
+                    <p>
+                        <strong>Key Principle:</strong> FlowGuard AI does not perform network capture or ML analysis
+                        itself. Instead, it provides a secure, efficient database and management interface for storing
+                        URLs that have been classified as unsafe by external systems.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Architecture -->
+            <section class="mb-4">
+                <div class="glass-card">
+                    <h2 class="mb-3">Architecture</h2>
+
+                    <h4 class="mb-2 text-cyan">External Components</h4>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem;">
+                        <div class="glass-card" style="padding: 1rem; background: rgba(0, 245, 255, 0.05);">
+                            <strong>Browser Extension</strong>
+                            <p style="margin: 0.5rem 0 0 0; color: var(--text-muted); font-size: 0.875rem;">
+                                Monitors network requests in real-time and checks URLs against the FlowGuard AI database
+                            </p>
+                        </div>
+
+                        <div class="glass-card" style="padding: 1rem; background: rgba(124, 58, 237, 0.05);">
+                            <strong>Network Capture Layer</strong>
+                            <p style="margin: 0.5rem 0 0 0; color: var(--text-muted); font-size: 0.875rem;">
+                                Tools like tshark or similar packet analyzers that capture network traffic
+                            </p>
+                        </div>
+
+                        <div class="glass-card" style="padding: 1rem; background: rgba(0, 245, 255, 0.05);">
+                            <strong>ML Model Server</strong>
+                            <p style="margin: 0.5rem 0 0 0; color: var(--text-muted); font-size: 0.875rem;">
+                                Machine learning model that analyzes network patterns and classifies URLs as safe or
+                                unsafe
+                            </p>
+                        </div>
+                    </div>
+
+                    <h4 class="mb-2 text-purple">Data Flow</h4>
+                    <ol style="list-style-position: inside; color: var(--text-secondary);">
+                        <li style="margin-bottom: 0.75rem;">
+                            <strong>Detection:</strong> Browser extension or network capture layer observes a website
+                            request
+                        </li>
+                        <li style="margin-bottom: 0.75rem;">
+                            <strong>Analysis:</strong> Request data is sent to ML model for classification
+                        </li>
+                        <li style="margin-bottom: 0.75rem;">
+                            <strong>Classification:</strong> ML model determines if the URL is safe or unsafe
+                        </li>
+                        <li style="margin-bottom: 0.75rem;">
+                            <strong>Storage:</strong> If unsafe, external system sends URL data to FlowGuard AI via
+                            <code
+                                style="background: var(--glass-bg); padding: 0.25rem 0.5rem; border-radius: 0.25rem;">/api/ingest/unsafe-url</code>
+                        </li>
+                        <li style="margin-bottom: 0.75rem;">
+                            <strong>Re-blocking:</strong> Extension periodically fetches unsafe URL list from FlowGuard
+                            AI to block known threats instantly
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- API Endpoints -->
+            <section class="mb-4">
+                <div class="glass-card">
+                    <h2 class="mb-3">API Endpoints</h2>
+                    <p style="margin-bottom: 2rem; color: var(--text-muted);">
+                        FlowGuard AI provides a RESTful API for managing unsafe URLs. All endpoints require
+                        authentication via JWT token.
+                    </p>
+
+                    <!-- GET /api/unsafe-urls -->
+                    <div class="glass-card mb-3" style="background: rgba(0, 245, 255, 0.03);">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <span class="badge badge-cyan">GET</span>
+                            <code style="font-size: 1rem;">/api/unsafe-urls</code>
+                        </div>
+                        <p style="margin-bottom: 1rem;">Retrieve a list of unsafe URLs with optional filtering and
+                            pagination.</p>
+
+                        <strong style="display: block; margin-bottom: 0.5rem;">Query Parameters:</strong>
+                        <ul style="list-style-position: inside; color: var(--text-muted); font-size: 0.875rem;">
+                            <li><code>search</code> - Search by URL or domain</li>
+                            <li><code>risk</code> - Filter by risk level (Low, Medium, High)</li>
+                            <li><code>source</code> - Filter by source (model, manual)</li>
+                            <li><code>category</code> - Filter by category (Phishing, Malware, Ads, Unknown)</li>
+                            <li><code>page</code> - Page number (default: 1)</li>
+                            <li><code>limit</code> - Items per page (default: 20)</li>
+                        </ul>
+
+                        <strong style="display: block; margin: 1rem 0 0.5rem 0;">Example Response:</strong>
+                        <pre
+                            style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-md); overflow-x: auto; font-size: 0.875rem;"><code>{
+  "data": [
+    {
+      "id": 1,
+      "url": "http://malicious-site.com/login",
+      "domain": "malicious-site.com",
+      "riskLevel": "High",
+      "riskScore": 0.95,
+      "category": "Phishing",
+      "source": "model",
+      "firstDetected": "2025-12-01T10:30:00Z",
+      "lastSeen": "2025-12-03T15:20:00Z",
+      "notes": "Detected by ML model"
+    }
+  ],
+  "total": 42,
+  "page": 1,
+  "limit": 20
+}</code></pre>
+                    </div>
+
+                    <!-- POST /api/unsafe-urls -->
+                    <div class="glass-card mb-3" style="background: rgba(124, 58, 237, 0.03);">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <span class="badge badge-purple">POST</span>
+                            <code style="font-size: 1rem;">/api/unsafe-urls</code>
+                        </div>
+                        <p style="margin-bottom: 1rem;">Create a new unsafe URL entry (Admin only).</p>
+
+                        <strong style="display: block; margin-bottom: 0.5rem;">Request Body:</strong>
+                        <pre
+                            style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-md); overflow-x: auto; font-size: 0.875rem;"><code>{
+  "url": "http://malicious-site.com/login",
+  "domain": "malicious-site.com",
+  "riskLevel": "High",
+  "riskScore": 0.95,
+  "category": "Phishing",
+  "source": "manual",
+  "notes": "Manually added by admin"
+}</code></pre>
+                    </div>
+
+                    <!-- PUT /api/unsafe-urls/:id -->
+                    <div class="glass-card mb-3" style="background: rgba(245, 158, 11, 0.03);">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <span class="badge badge-warning">PUT</span>
+                            <code style="font-size: 1rem;">/api/unsafe-urls/:id</code>
+                        </div>
+                        <p style="margin-bottom: 1rem;">Update an existing unsafe URL entry (Admin only).</p>
+
+                        <strong style="display: block; margin-bottom: 0.5rem;">Request Body:</strong>
+                        <pre
+                            style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-md); overflow-x: auto; font-size: 0.875rem;"><code>{
+  "riskLevel": "Medium",
+  "notes": "Risk level downgraded after review"
+}</code></pre>
+                    </div>
+
+                    <!-- DELETE /api/unsafe-urls/:id -->
+                    <div class="glass-card mb-3" style="background: rgba(239, 68, 68, 0.03);">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <span class="badge badge-danger">DELETE</span>
+                            <code style="font-size: 1rem;">/api/unsafe-urls/:id</code>
+                        </div>
+                        <p style="margin-bottom: 1rem;">Delete an unsafe URL entry (Admin only). Use this to remove
+                            false positives.</p>
+                    </div>
+
+                    <!-- POST /api/ingest/unsafe-url -->
+                    <div class="glass-card"
+                        style="background: rgba(0, 245, 255, 0.03); border: 2px solid var(--accent-cyan);">
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                            <span class="badge badge-cyan">POST</span>
+                            <code style="font-size: 1rem;">/api/ingest/unsafe-url</code>
+                        </div>
+                        <p style="margin-bottom: 1rem;">
+                            <strong>Special endpoint for external systems</strong> (ML pipeline, browser extension) to
+                            submit unsafe URLs.
+                            This endpoint performs an upsert operation - creates new entry or updates existing based on
+                            URL.
+                        </p>
+
+                        <strong style="display: block; margin-bottom: 0.5rem;">Request Body:</strong>
+                        <pre
+                            style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-md); overflow-x: auto; font-size: 0.875rem;"><code>{
+  "url": "http://malicious-example.com/login",
+  "domain": "malicious-example.com",
+  "riskScore": 0.92,
+  "riskLevel": "High",
+  "source": "model",
+  "category": "Phishing",
+  "detectedAt": "2025-12-03T10:00:00Z"
+}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Security & Roles -->
+            <section class="mb-4">
+                <div class="glass-card">
+                    <h2 class="mb-3">Security & Roles</h2>
+
+                    <div class="grid grid-2" style="gap: 1.5rem; margin-top: 1.5rem;">
+                        <div class="glass-card" style="background: rgba(0, 245, 255, 0.05);">
+                            <h4 class="mb-2 text-cyan">User Role</h4>
+                            <ul style="list-style-position: inside; color: var(--text-muted); font-size: 0.875rem;">
+                                <li>Read-only access to dashboard</li>
+                                <li>View statistics and recent unsafe URLs</li>
+                                <li>Cannot modify or delete data</li>
+                                <li>Ideal for monitoring and reporting</li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card" style="background: rgba(124, 58, 237, 0.05);">
+                            <h4 class="mb-2 text-purple">Admin Role</h4>
+                            <ul style="list-style-position: inside; color: var(--text-muted); font-size: 0.875rem;">
+                                <li>Full CRUD operations on unsafe URLs</li>
+                                <li>Access to management dashboard</li>
+                                <li>Search, filter, and pagination controls</li>
+                                <li>Manual URL addition and editing</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="glass-card mt-3"
+                        style="background: rgba(239, 68, 68, 0.05); border-color: var(--danger);">
+                        <h4 class="mb-2" style="color: var(--danger);">Security Features</h4>
+                        <ul style="list-style-position: inside; color: var(--text-secondary); font-size: 0.875rem;">
+                            <li>JWT-based authentication</li>
+                            <li>Password hashing with bcrypt</li>
+                            <li>Role-based access control (RBAC)</li>
+                            <li>Protected API endpoints</li>
+                            <li>CORS configuration for secure cross-origin requests</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Integration Guide -->
+            <section class="mb-4">
+                <div class="glass-card">
+                    <h2 class="mb-3">Integration Guide</h2>
+                    <p style="margin-bottom: 1.5rem;">
+                        To integrate your browser extension or ML pipeline with FlowGuard AI:
+                    </p>
+
+                    <ol style="list-style-position: inside; color: var(--text-secondary);">
+                        <li style="margin-bottom: 1rem;">
+                            <strong>Obtain API credentials</strong> - Contact your FlowGuard AI administrator for API
+                            access
+                        </li>
+                        <li style="margin-bottom: 1rem;">
+                            <strong>Authenticate</strong> - Use <code
+                                style="background: var(--glass-bg); padding: 0.25rem 0.5rem; border-radius: 0.25rem;">POST /api/auth/login</code>
+                            to get a JWT token
+                        </li>
+                        <li style="margin-bottom: 1rem;">
+                            <strong>Submit unsafe URLs</strong> - Send detected threats to <code
+                                style="background: var(--glass-bg); padding: 0.25rem 0.5rem; border-radius: 0.25rem;">POST /api/ingest/unsafe-url</code>
+                        </li>
+                        <li style="margin-bottom: 1rem;">
+                            <strong>Fetch URL list</strong> - Periodically retrieve unsafe URLs via <code
+                                style="background: var(--glass-bg); padding: 0.25rem 0.5rem; border-radius: 0.25rem;">GET /api/unsafe-urls</code>
+                            for blocking
+                        </li>
+                        <li style="margin-bottom: 1rem;">
+                            <strong>Handle responses</strong> - Implement proper error handling and retry logic
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <div class="glass-card text-center"
+                style="background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(124, 58, 237, 0.05));">
+                <h3 class="mb-2">Ready to get started?</h3>
+                <p style="margin-bottom: 1.5rem; color: var(--text-muted);">
+                    Try out the FlowGuard AI console with our demo credentials
+                </p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="user-login.html" class="btn btn-primary">User Demo</a>
+                    <a href="admin-login.html" class="btn btn-secondary">Admin Demo</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <img src="assets/logo.svg" alt="FlowGuard AI" style="width: 30px; height: 30px;">
+                <span>© 2025 FlowGuard AI Project</span>
+            </div>
+
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="docs.html">Docs</a></li>
+                <li><a href="admin-login.html">Admin</a></li>
+            </ul>
+
+            <div class="social-links">
+                <a href="#" title="GitHub">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                    </svg>
+                </a>
+                <a href="#" title="Email">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

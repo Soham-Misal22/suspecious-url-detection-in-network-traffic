@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login - FlowGuard AI</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body
+    style="display: flex; align-items: center; justify-content: center; min-height: 100vh; position: relative; overflow: hidden;">
+
+    <!-- Background Effects -->
+    <div class="bg-gradient-radial"
+        style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none;"></div>
+    <div class="bg-grid"
+        style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; opacity: 0.3;"></div>
+
+    <!-- Logo in top left -->
+    <a href="index.html" class="logo" style="position: absolute; top: 2rem; left: 2rem;">
+        <img src="assets/logo.svg" alt="FlowGuard AI Logo">
+        <span class="text-gradient">FlowGuard AI</span>
+    </a>
+
+    <!-- Main Content -->
+    <div class="container" style="position: relative; z-index: 1; max-width: 500px;">
+        <div class="glass-card" style="padding: 3rem;">
+            <div class="text-center mb-4">
+                <div
+                    style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </div>
+                <h2 class="mb-2">User Login</h2>
+                <p style="color: var(--text-muted);">Access your FlowGuard AI dashboard</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="glass-input" placeholder="user@demo.com" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="glass-input" placeholder="Enter your password" id="password" required>
+                </div>
+
+                <div class="glass-card"
+                    style="background: rgba(0, 245, 255, 0.05); padding: 1rem; margin-bottom: 1.5rem;">
+                    <p style="font-size: 0.875rem; margin: 0;">
+                        <strong style="color: var(--accent-cyan);">Demo Credentials:</strong><br>
+                        Email: user@demo.com<br>
+                        Password: user123
+                    </p>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13.8 12H3" />
+                    </svg>
+                    Sign In
+                </button>
+            </form>
+
+            <div class="text-center mt-3">
+                <a href="login.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.875rem;">
+                    ← Back to role selection
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<div class="spinner" style="width: 20px; height: 20px; margin: 0 auto;"></div>';
+
+            try {
+                // Call backend API
+                const response = await fetch(`${window.location.origin}/api/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Store user data with token
+                    localStorage.setItem('flowguard_user', JSON.stringify({
+                        ...data.user,
+                        token: data.token,
+                        loginTime: new Date().toISOString()
+                    }));
+
+                    // Show success message
+                    showToast('Login successful!', 'success');
+
+                    // Redirect to user dashboard
+                    setTimeout(() => {
+                        window.location.href = 'user-dashboard.html';
+                    }, 500);
+                } else {
+                    throw new Error(data.error || 'Login failed');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showToast(error.message || 'Login failed. Please try again.', 'error');
+
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13.8 12H3"/>
+          </svg>
+          Sign In
+        `;
+            }
+        });
+    </script>
+
+</body>
+
+</html>

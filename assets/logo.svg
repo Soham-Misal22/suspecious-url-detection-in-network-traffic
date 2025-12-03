@@ -1,0 +1,52 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Shield outline -->
+  <path d="M100 20 L160 45 L160 100 C160 140 130 165 100 180 C70 165 40 140 40 100 L40 45 Z" 
+        fill="url(#shieldGradient)" 
+        stroke="#00F5FF" 
+        stroke-width="3"/>
+  
+  <!-- Circuit lines -->
+  <line x1="100" y1="60" x2="100" y2="90" stroke="#00F5FF" stroke-width="2"/>
+  <line x1="80" y1="75" x2="120" y2="75" stroke="#00F5FF" stroke-width="2"/>
+  <line x1="70" y1="100" x2="130" y2="100" stroke="#00F5FF" stroke-width="2"/>
+  <line x1="85" y1="120" x2="115" y2="120" stroke="#00F5FF" stroke-width="2"/>
+  
+  <!-- Network nodes -->
+  <circle cx="100" cy="60" r="4" fill="#00F5FF">
+    <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="80" cy="75" r="3" fill="#00F5FF">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="120" cy="75" r="3" fill="#00F5FF">
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="70" cy="100" r="3" fill="#7C3AED">
+    <animate attributeName="opacity" values="1;0.5;1" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="130" cy="100" r="3" fill="#7C3AED">
+    <animate attributeName="opacity" values="1;0.5;1" dur="2.5s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="100" cy="100" r="5" fill="#00F5FF">
+    <animate attributeName="r" values="5;6;5" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Gradient definition -->
+  <defs>
+    <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:rgba(0,245,255,0.1);stop-opacity:1" />
+      <stop offset="100%" style="stop-color:rgba(124,58,237,0.1);stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Glow effect -->
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+</svg>

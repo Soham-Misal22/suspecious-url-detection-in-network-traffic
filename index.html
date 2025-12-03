@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FlowGuard AI - Block malicious sites before they load with ML-powered network security">
+  <title>FlowGuard AI - Browser-Based Network Security</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Montserrat:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <!-- Lottie Player -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</head>
+<body>
+  
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <img src="assets/logo.svg" alt="FlowGuard AI Logo">
+        <span class="text-gradient">FlowGuard AI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a href="login.html" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">Get Started</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="section" style="padding-top: 8rem; min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden;">
+    <!-- Background Effects -->
+    <div class="bg-gradient-radial" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none;"></div>
+    <div class="bg-grid" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; opacity: 0.3;"></div>
+    
+    <div class="container" style="position: relative; z-index: 1;">
+      <div class="grid grid-2" style="align-items: center; gap: 4rem;">
+        
+        <!-- Left Column - Text -->
+        <div class="animate-slide-left">
+          <div class="badge badge-cyan mb-3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Browser-Based Network Security · ML Powered
+          </div>
+          
+          <h1 class="mb-3">
+            Block malicious sites<br>
+            <span class="text-gradient">before they load.</span>
+          </h1>
+          
+          <p class="mb-4" style="font-size: 1.125rem; max-width: 600px;">
+            FlowGuard AI works with a browser extension and ML model to detect unsafe websites and store their URLs in a central database. When the same site is visited again, it can be blocked instantly using the stored URL – no repeated model inference.
+          </p>
+          
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem;">
+            <a href="login.html" class="btn btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M13.8 12H3"/>
+              </svg>
+              Try as User
+            </a>
+            <a href="admin-login.html" class="btn btn-secondary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              Admin Panel Demo
+            </a>
+          </div>
+          
+          <p style="font-size: 0.875rem; color: var(--text-muted);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline; vertical-align: middle; margin-right: 0.5rem;">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            We only store unsafe URLs, never full traffic data.
+          </p>
+        </div>
+        
+        <!-- Right Column - Animation -->
+        <div class="animate-slide-right delay-200">
+          <div class="glass-card" style="padding: 2rem; text-align: center;">
+            <lottie-player 
+              src="https://lottie.host/8c7f5e3a-9b4f-4c3e-8f5a-2e3d4c5b6a7b/KJHgfDSwrl.json"
+              background="transparent"
+              speed="1"
+              style="width: 100%; height: 400px;"
+              loop
+              autoplay>
+            </lottie-player>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- What FlowGuard AI Does Section -->
+  <section id="how-it-works" class="section">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="mb-3">How <span class="text-gradient">FlowGuard AI</span> Works</h2>
+        <p style="font-size: 1.125rem; max-width: 700px; margin: 0 auto; color: var(--text-muted);">
+          A simple, efficient approach to network security
+        </p>
+      </div>
+      
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 3rem;">
+        
+        <!-- Step 1 -->
+        <div class="glass-card animate-fade-up delay-100" style="text-align: center;">
+          <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#050816" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <h4 class="mb-2 text-cyan">1. Monitor</h4>
+          <p style="color: var(--text-muted);">
+            Browser extension observes network requests in real-time
+          </p>
+        </div>
+        
+        <!-- Step 2 -->
+        <div class="glass-card animate-fade-up delay-200" style="text-align: center;">
+          <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, var(--accent-purple), #9333ea); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+              <line x1="12" y1="22.08" x2="12" y2="12"/>
+            </svg>
+          </div>
+          <h4 class="mb-2 text-purple">2. Analyze</h4>
+          <p style="color: var(--text-muted);">
+            External ML model analyzes requests and classifies websites as safe or unsafe
+          </p>
+        </div>
+        
+        <!-- Step 3 -->
+        <div class="glass-card animate-fade-up delay-300" style="text-align: center;">
+          <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple)); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+              <path d="M12 14v7"/>
+              <path d="M9 18h6"/>
+            </svg>
+          </div>
+          <h4 class="mb-2 text-cyan">3. Store Unsafe URLs</h4>
+          <p style="color: var(--text-muted);">
+            Only unsafe URLs are sent to our backend and saved in the database
+          </p>
+        </div>
+        
+        <!-- Step 4 -->
+        <div class="glass-card animate-fade-up delay-400" style="text-align: center;">
+          <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, var(--danger), #dc2626); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+            </svg>
+          </div>
+          <h4 class="mb-2" style="color: var(--danger);">4. Instant Re-Blocking</h4>
+          <p style="color: var(--text-muted);">
+            On future visits, extension blocks known malicious sites immediately
+          </p>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="section">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="mb-3">Powerful <span class="text-gradient">Features</span></h2>
+        <p style="font-size: 1.125rem; max-width: 700px; margin: 0 auto; color: var(--text-muted);">
+          Everything you need for comprehensive network security management
+        </p>
+      </div>
+      
+      <div class="grid grid-3" style="margin-top: 3rem;">
+        
+        <!-- Feature 1 -->
+        <div class="glass-card animate-fade-up">
+          <div style="width: 60px; height: 60px; margin-bottom: 1rem; background: rgba(0, 245, 255, 0.1); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <h4 class="mb-2">Centralized Database</h4>
+          <p style="color: var(--text-muted);">
+            All unsafe URLs stored in one secure, centralized location for easy management
+          </p>
+        </div>
+        
+        <!-- Feature 2 -->
+        <div class="glass-card animate-fade-up delay-100">
+          <div style="width: 60px; height: 60px; margin-bottom: 1rem; background: rgba(124, 58, 237, 0.1); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent-purple)" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <h4 class="mb-2">Admin Control</h4>
+          <p style="color: var(--text-muted);">
+            Full CRUD operations on unsafe URLs with powerful search and filtering
+          </p>
+        </div>
+        
+        <!-- Feature 3 -->
+        <div class="glass-card animate-fade-up delay-200">
+          <div style="width: 60px; height: 60px; margin-bottom: 1rem; background: rgba(0, 245, 255, 0.1); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h4 class="mb-2">Integration-Ready API</h4>
+          <p style="color: var(--text-muted);">
+            RESTful API for seamless integration with browser extensions and ML pipelines
+          </p>
+        </div>
+        
+        <!-- Feature 4 -->
+        <div class="glass-card animate-fade-up delay-300">
+          <div style="width: 60px; height: 60px; margin-bottom: 1rem; background: rgba(124, 58, 237, 0.1); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent-purple)" stroke-width="2">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+          </div>
+          <h4 class="mb-2">Separation of Concerns</h4>
+          <p style="color: var(--text-muted);">
+            Analysis happens externally, storage happens here – clean architecture
+          </p>
+        </div>
+        
+        <!-- Feature 5 -->
+        <div class="glass-card animate-fade-up delay-400">
+          <div style="width: 60px; height: 60px; margin-bottom: 1rem; background: rgba(0, 245, 255, 0.1); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <h4 class="mb-2">Lightweight & Fast</h4>
+          <p style="color: var(--text-muted);">
+            Optimized for speed with minimal overhead and instant URL lookups
+          </p>
+        </div>
+        
+        <!-- Feature 6 -->
+        <div class="glass-card animate-fade-up delay-500">
+          <div style="width: 60px; height: 60px; margin-bottom: 1rem; background: rgba(124, 58, 237, 0.1); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--accent-purple)" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h4 class="mb-2">Role-Based Access</h4>
+          <p style="color: var(--text-muted);">
+            Separate User and Admin roles with appropriate permissions and dashboards
+          </p>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Extension Capabilities Section -->
+  <section class="section" style="background: rgba(0, 245, 255, 0.02);">
+    <div class="container">
+      <div class="grid grid-2" style="align-items: center; gap: 4rem;">
+        
+        <!-- Left - Visual -->
+        <div class="animate-slide-left">
+          <div class="glass-card" style="padding: 2rem;">
+            <div style="background: var(--bg-primary); border-radius: var(--radius-lg); padding: 1.5rem;">
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
+                <h4 style="margin: 0;">FlowGuard Extension</h4>
+                <div class="badge badge-success">Active</div>
+              </div>
+              
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--glass-bg); border-radius: var(--radius-md); margin-bottom: 1rem;">
+                <span>Protection</span>
+                <div style="width: 50px; height: 26px; background: var(--success); border-radius: 13px; position: relative;">
+                  <div style="width: 22px; height: 22px; background: white; border-radius: 50%; position: absolute; right: 2px; top: 2px;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--glass-bg); border-radius: var(--radius-md); margin-bottom: 1rem;">
+                <span>Block Ads</span>
+                <div style="width: 50px; height: 26px; background: var(--success); border-radius: 13px; position: relative;">
+                  <div style="width: 22px; height: 22px; background: white; border-radius: 50%; position: absolute; right: 2px; top: 2px;"></div>
+                </div>
+              </div>
+              
+              <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--glass-bg); border-radius: var(--radius-md); margin-bottom: 1.5rem;">
+                <span>Block Popups</span>
+                <div style="width: 50px; height: 26px; background: var(--success); border-radius: 13px; position: relative;">
+                  <div style="width: 22px; height: 22px; background: white; border-radius: 50%; position: absolute; right: 2px; top: 2px;"></div>
+                </div>
+              </div>
+              
+              <div style="padding: 1rem; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); border-radius: var(--radius-md);">
+                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+                  </svg>
+                  <strong style="color: var(--danger);">Blocked</strong>
+                </div>
+                <p style="font-size: 0.875rem; margin: 0; color: var(--text-muted);">malicious-site.com</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right - Text -->
+        <div class="animate-slide-right delay-200">
+          <h2 class="mb-3">Browser Extension <span class="text-gradient">Capabilities</span></h2>
+          <p style="font-size: 1.125rem; margin-bottom: 2rem; color: var(--text-secondary);">
+            The FlowGuard AI browser extension provides comprehensive protection with intelligent URL checking against our centralized database.
+          </p>
+          
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div style="display: flex; gap: 1rem;">
+              <div style="width: 40px; height: 40px; background: rgba(0, 245, 255, 0.1); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <div>
+                <h4 style="margin-bottom: 0.25rem;">Toggle Protection ON/OFF</h4>
+                <p style="color: var(--text-muted); margin: 0;">Enable or disable protection with a single click</p>
+              </div>
+            </div>
+            
+            <div style="display: flex; gap: 1rem;">
+              <div style="width: 40px; height: 40px; background: rgba(124, 58, 237, 0.1); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-purple)" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <div>
+                <h4 style="margin-bottom: 0.25rem;">Real-time URL Checking</h4>
+                <p style="color: var(--text-muted); margin: 0;">Checks current URL against unsafe list from backend</p>
+              </div>
+            </div>
+            
+            <div style="display: flex; gap: 1rem;">
+              <div style="width: 40px; height: 40px; background: rgba(0, 245, 255, 0.1); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-cyan)" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <div>
+                <h4 style="margin-bottom: 0.25rem;">Instant Blocking & Logging</h4>
+                <p style="color: var(--text-muted); margin: 0;">Blocks malicious sites and logs all security events</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="glass-card" style="margin-top: 2rem; background: rgba(0, 245, 255, 0.05);">
+            <p style="margin: 0; font-size: 0.875rem;">
+              <strong style="color: var(--accent-cyan);">Note:</strong> The extension and ML model run separately from this website. This website only stores and manages unsafe URLs.
+            </p>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Only Unsafe URLs Section -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="mb-3">Why Only <span class="text-gradient">Unsafe URLs?</span></h2>
+        <p style="font-size: 1.125rem; max-width: 800px; margin: 0 auto; color: var(--text-secondary);">
+          Storing only unsafe URLs makes FlowGuard AI faster, more efficient, and privacy-focused
+        </p>
+      </div>
+      
+      <div class="grid grid-2" style="margin-top: 3rem; gap: 3rem;">
+        
+        <!-- Before -->
+        <div class="glass-card glass-card-purple" style="text-align: center;">
+          <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: rgba(239, 68, 68, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="15" y1="9" x2="9" y2="15"/>
+              <line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+          </div>
+          <h3 class="mb-3" style="color: var(--danger);">Without FlowGuard AI</h3>
+          <ul style="text-align: left; list-style: none; padding: 0;">
+            <li style="padding: 0.75rem; background: var(--glass-bg); border-radius: var(--radius-md); margin-bottom: 0.5rem;">
+              ❌ Repeated ML evaluation for same URLs
+            </li>
+            <li style="padding: 0.75rem; background: var(--glass-bg); border-radius: var(--radius-md); margin-bottom: 0.5rem;">
+              ❌ Slower response times
+            </li>
+            <li style="padding: 0.75rem; background: var(--glass-bg); border-radius: var(--radius-md); margin-bottom: 0.5rem;">
+              ❌ Higher computational costs
+            </li>
+            <li style="padding: 0.75rem; background: var(--glass-bg); border-radius: var(--radius-md);">
+              ❌ Potential privacy concerns
+            </li>
+          </ul>
+        </div>
+        
+        <!-- After -->
+        <div class="glass-card" style="text-align: center;">
+          <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: rgba(34, 197, 94, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h3 class="mb-3" style="color: var(--success);">With FlowGuard AI</h3>
+          <ul style="text-align: left; list-style: none; padding: 0;">
+            <li style="padding: 0.75rem; background: var(--glass-bg); border-radius: var(--radius-md); margin-bottom: 0.5rem;">
+              ✅ One-time ML evaluation per URL
+            </li>
+            <li style="padding: 0.75rem; background: var(--glass-bg); border-radius: var(--radius-md); margin-bottom: 0.5rem;">
+              ✅ Instant blocking from database
+            </li>
+            <li style="padding: 0.75rem; background: var(--glass-bg); border-radius: var(--radius-md); margin-bottom: 0.5rem;">
+              ✅ Reduced storage & costs
+            </li>
+            <li style="padding: 0.75rem; background: var(--glass-bg); border-radius: var(--radius-md);">
+              ✅ Privacy-focused (no traffic data)
+            </li>
+          </ul>
+        </div>
+        
+      </div>
+      
+      <div class="glass-card" style="margin-top: 3rem; text-align: center; background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(124, 58, 237, 0.05));">
+        <h4 class="mb-2">Model Output Stability</h4>
+        <p style="color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+          The ML model's classification for a given URL is usually stable over time. By storing only unsafe URLs, we avoid repeated evaluations, making blocking faster and more efficient while reducing storage and privacy concerns.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section" style="background: linear-gradient(135deg, rgba(0, 245, 255, 0.05), rgba(124, 58, 237, 0.05));">
+    <div class="container">
+      <div class="glass-card" style="text-align: center; padding: 3rem 2rem;">
+        <h2 class="mb-3">Explore the <span class="text-gradient">FlowGuard AI Console</span></h2>
+        <p style="font-size: 1.125rem; margin-bottom: 2rem; color: var(--text-secondary); max-width: 600px; margin-left: auto; margin-right: auto;">
+          Experience the power of centralized network security management
+        </p>
+        
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="user-login.html" class="btn btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            User Demo
+          </a>
+          <a href="admin-login.html" class="btn btn-secondary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            Admin Demo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div style="display: flex; align-items: center; gap: 0.5rem;">
+        <img src="assets/logo.svg" alt="FlowGuard AI" style="width: 30px; height: 30px;">
+        <span>© 2025 FlowGuard AI Project</span>
+      </div>
+      
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="docs.html">Docs</a></li>
+        <li><a href="admin-login.html">Admin</a></li>
+      </ul>
+      
+      <div class="social-links">
+        <a href="#" title="GitHub">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </a>
+        <a href="#" title="Email">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Animations Script -->
+  <script>
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    // Observe all animated elements
+    document.addEventListener('DOMContentLoaded', () => {
+      const animatedElements = document.querySelectorAll('.animate-fade-up, .animate-slide-left, .animate-slide-right');
+      animatedElements.forEach(el => {
+        el.style.opacity = '0';
+        observer.observe(el);
+      });
+    });
+  </script>
+
+</body>
+</html>

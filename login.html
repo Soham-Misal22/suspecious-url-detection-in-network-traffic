@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Role - FlowGuard AI</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body
+    style="display: flex; align-items: center; justify-content: center; min-height: 100vh; position: relative; overflow: hidden;">
+
+    <!-- Background Effects -->
+    <div class="bg-gradient-radial"
+        style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none;"></div>
+    <div class="bg-grid"
+        style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; opacity: 0.3;"></div>
+
+    <!-- Logo in top left -->
+    <a href="index.html" class="logo" style="position: absolute; top: 2rem; left: 2rem;">
+        <img src="assets/logo.svg" alt="FlowGuard AI Logo">
+        <span class="text-gradient">FlowGuard AI</span>
+    </a>
+
+    <!-- Main Content -->
+    <div class="container" style="position: relative; z-index: 1; max-width: 900px;">
+        <div class="text-center mb-4">
+            <h1 class="mb-3">Select Your <span class="text-gradient">Role</span></h1>
+            <p style="font-size: 1.125rem; color: var(--text-muted);">
+                Choose how you want to access FlowGuard AI
+            </p>
+        </div>
+
+        <div class="grid grid-2" style="gap: 2rem; margin-top: 3rem;">
+
+            <!-- User Role -->
+            <a href="user-login.html" class="glass-card"
+                style="text-decoration: none; cursor: pointer; padding: 3rem 2rem; text-align: center; transition: all 0.3s ease;">
+                <div
+                    style="width: 100px; height: 100px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                </div>
+                <h3 class="mb-2">User</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                    View statistics and recent unsafe URLs in read-only mode
+                </p>
+                <div class="badge badge-cyan">Read-Only Access</div>
+            </a>
+
+            <!-- Admin Role -->
+            <a href="admin-login.html" class="glass-card glass-card-purple"
+                style="text-decoration: none; cursor: pointer; padding: 3rem 2rem; text-align: center; transition: all 0.3s ease;">
+                <div
+                    style="width: 100px; height: 100px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, var(--accent-purple), #9333ea); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                    </svg>
+                </div>
+                <h3 class="mb-2">Admin</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                    Full control over unsafe URL management and system settings
+                </p>
+                <div class="badge badge-purple">Full Access</div>
+            </a>
+
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="index.html" style="color: var(--text-muted); text-decoration: none; transition: color 0.3s;">
+                ← Back to Home
+            </a>
+        </div>
+    </div>
+
+</body>
+
+</html>
