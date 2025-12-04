@@ -163,6 +163,24 @@ class UnsafeUrl {
         }
     }
 
+    // Get all URL strings for feed (no pagination)
+    static async getAllUrlStrings() {
+        try {
+            const snapshot = await db.collection(COLLECTION).get();
+            const urls = [];
+            snapshot.forEach(doc => {
+                const data = doc.data();
+                if (data.url) {
+                    urls.push(data.url);
+                }
+            });
+            return urls;
+        } catch (error) {
+            console.error('Error in UnsafeUrl.getAllUrlStrings:', error);
+            throw error;
+        }
+    }
+
     // Get statistics
     static async getStats() {
         try {

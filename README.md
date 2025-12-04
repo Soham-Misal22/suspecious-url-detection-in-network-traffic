@@ -64,7 +64,7 @@ website/
 ├── user-dashboard.html     # User dashboard
 ├── admin-dashboard.html    # Admin overview
 ├── admin-urls.html         # URL management (CRUD)
-├── docs.html               # Documentation
+├── about.html              # About Us page
 ├── css/
 │   └── styles.css          # Global styles & design system
 ├── js/
@@ -133,9 +133,9 @@ website/
 - Protected API endpoints
 - CORS configuration
 
-## 📖 Documentation
+## 📖 About Us
 
-Visit `/docs.html` for comprehensive documentation including:
+Visit `/about.html` for comprehensive information including:
 - Architecture overview
 - API endpoint details
 - Integration guide

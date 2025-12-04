@@ -4,6 +4,18 @@ const { verifyToken, requireAdmin } = require('../middleware/auth');
 
 const router = express.Router();
 
+// GET /api/unsafe-urls/feed - Get all unsafe URLs as text/plain (for extensions)
+router.get('/unsafe-urls/feed', async (req, res) => {
+    try {
+        const urls = await UnsafeUrl.getAllUrlStrings();
+        res.header('Content-Type', 'text/plain');
+        res.send(urls.join('\n'));
+    } catch (error) {
+        console.error('Error fetching unsafe URL feed:', error);
+        res.status(500).send('Internal server error');
+    }
+});
+
 // GET /api/unsafe-urls - Get all unsafe URLs with filters
 router.get('/unsafe-urls', verifyToken, async (req, res) => {
     try {

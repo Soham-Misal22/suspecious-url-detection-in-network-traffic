@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - FlowGuard AI</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="assets/logo.svg" alt="FlowGuard AI Logo">
+                <span class="text-gradient">FlowGuard AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" style="color: var(--accent-cyan);">About Us</a></li>
+                <li><a href="login.html" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div style="padding-top: 6rem; min-height: 100vh;">
+        <div class="container" style="max-width: 900px;">
+
+            <div class="text-center mb-4">
+                <h1 class="mb-3"><span class="text-gradient">About Us</span></h1>
+                <p style="font-size: 1.125rem; color: var(--text-muted);">
+                    Securing the web with advanced AI and real-time protection
+                </p>
+            </div>
+
+            <!-- Our Mission -->
+            <section class="mb-4">
+                <div class="glass-card">
+                    <h2 class="mb-3">Our Mission</h2>
+                    <p>
+                        We are dedicated to creating a safer internet experience by leveraging the power of advanced
+                        Artificial Intelligence. Our goal is to provide real-time, proactive protection against evolving
+                        network threats, ensuring that your digital footprint remains secure and private.
+                    </p>
+                </div>
+            </section>
+
+            <!-- What We Do -->
+            <section class="mb-4">
+                <div class="glass-card">
+                    <h2 class="mb-3">What We Do</h2>
+                    <p class="mb-3">
+                        We have developed a cutting-edge <strong>AI-Powered Network Traffic Analysis & Blocking
+                            System</strong>. Unlike traditional firewalls that rely on static rules, our system uses
+                        machine learning to understand and adapt to new threats as they emerge.
+                    </p>
+                    <p>
+                        Our solution is a comprehensive ecosystem that combines powerful backend analysis with a
+                        user-friendly frontend management system.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Key Technologies -->
+            <section class="mb-4">
+                <div class="glass-card">
+                    <h2 class="mb-3">Key Technologies</h2>
+
+                    <div class="grid grid-2" style="gap: 1.5rem;">
+                        <!-- AI & ML (Friend's Work) -->
+                        <div class="glass-card" style="background: rgba(124, 58, 237, 0.05);">
+                            <h4 class="mb-2 text-purple">Intelligent Detection</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                                Utilizing a robust <strong>XGBoost machine learning model</strong> trained on the
+                                comprehensive <strong>CICIDS2017 dataset</strong>, we classify network traffic in
+                                real-time to distinguish between benign activity and potential attacks.
+                            </p>
+                        </div>
+
+                        <!-- Web Platform (My Work) -->
+                        <div class="glass-card" style="background: rgba(0, 245, 255, 0.05);">
+                            <h4 class="mb-2 text-cyan">Centralized Management</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                                A secure <strong>Web Dashboard</strong> built with Node.js and Firebase that allows
+                                admins to monitor threats, manage safe/unsafe URL lists, and view real-time statistics.
+                            </p>
+                        </div>
+
+                        <!-- Extension & Backend (Friend's Work) -->
+                        <div class="glass-card" style="background: rgba(245, 158, 11, 0.05);">
+                            <h4 class="mb-2 text-warning">Real-Time Protection</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                                Our system combines a lightweight <strong>Chrome Extension</strong> with a powerful
+                                <strong>Python Backend</strong> to capture, analyze, and block malicious traffic
+                                instantly.
+                            </p>
+                        </div>
+
+                        <!-- Integration (My Work) -->
+                        <div class="glass-card" style="background: rgba(0, 255, 127, 0.05);">
+                            <h4 class="mb-2" style="color: #00ff7f;">Dynamic Feeds</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                                The platform provides <strong>real-time API feeds</strong> that instantly update
+                                connected extensions with the latest threat intelligence, ensuring zero-latency
+                                protection.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="glass-card mt-3" style="background: rgba(255, 255, 255, 0.03);">
+                        <h4 class="mb-2">Self-Learning System</h4>
+                        <p style="color: var(--text-secondary);">
+                            Security never sleeps. Our system features an <strong>Automatic Retraining pipeline</strong>
+                            that continuously gathers new data and updates its defense models every 20 minutes, ensuring
+                            we stay ahead of zero-day threats.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Us -->
+            <section class="mb-4">
+                <div class="glass-card">
+                    <h2 class="mb-3">Why Choose Us?</h2>
+                    <ul style="list-style: none; padding: 0;">
+                        <li style="margin-bottom: 1rem; display: flex; gap: 1rem;">
+                            <div
+                                style="min-width: 24px; height: 24px; background: var(--accent-cyan); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: black; font-weight: bold;">
+                                ✓</div>
+                            <div>
+                                <strong>Proactive Security:</strong> We don't just wait for attacks to happen; we
+                                analyze traffic patterns to stop them before they can do harm.
+                            </div>
+                        </li>
+                        <li style="margin-bottom: 1rem; display: flex; gap: 1rem;">
+                            <div
+                                style="min-width: 24px; height: 24px; background: var(--accent-purple); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                                ✓</div>
+                            <div>
+                                <strong>Privacy First:</strong> Our extension is designed to protect your browsing data
+                                while keeping malicious actors at bay.
+                            </div>
+                        </li>
+                        <li style="margin-bottom: 1rem; display: flex; gap: 1rem;">
+                            <div
+                                style="min-width: 24px; height: 24px; background: var(--warning); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: black; font-weight: bold;">
+                                ✓</div>
+                            <div>
+                                <strong>Seamless Integration:</strong> Experience enterprise-grade security directly in
+                                your browser with no complex setup required.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- The Team -->
+            <section class="mb-4">
+                <div class="glass-card text-center">
+                    <h2 class="mb-3">The Team</h2>
+                    <p style="color: var(--text-secondary); max-width: 700px; margin: 0 auto;">
+                        We are a team of passionate developers and security researchers committed to pushing the
+                        boundaries of cybersecurity. By combining network engineering with state-of-the-art data
+                        science, we are building the next generation of web safety tools.
+                    </p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <img src="assets/logo.svg" alt="FlowGuard AI" style="width: 30px; height: 30px;">
+                <span>© 2025 FlowGuard AI Project</span>
+            </div>
+
+            <ul class="footer-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="admin-login.html">Admin</a></li>
+            </ul>
+
+            <div class="social-links">
+                <a href="#" title="GitHub">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                    </svg>
+                </a>
+                <a href="#" title="Email">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

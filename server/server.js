@@ -5,7 +5,9 @@ require('dotenv').config();
 
 const authRoutes = require('./routes/auth');
 const urlRoutes = require('./routes/urls');
+const safeUrlRoutes = require('./routes/safeUrls');
 const { UnsafeUrl } = require('./models/UnsafeUrl');
+const { SafeUrl } = require('./models/SafeUrl');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -21,6 +23,7 @@ app.use(express.static(path.join(__dirname, '..')));
 // API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api', urlRoutes);
+app.use('/api', safeUrlRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -42,6 +45,7 @@ app.use((err, req, res, next) => {
 app.listen(PORT, () => {
     // Initialize demo data
     UnsafeUrl.initializeDemoData();
+    SafeUrl.initializeDemoData();
 
     console.log(`
 ╔═══════════════════════════════════════════════════════╗
@@ -58,7 +62,7 @@ app.listen(PORT, () => {
 ║   - User Dashboard: http://localhost:${PORT}/user-dashboard.html  ║
 ║   - Admin Dashboard: http://localhost:${PORT}/admin-dashboard.html  ║
 ║   - URL Management: http://localhost:${PORT}/admin-urls.html  ║
-║   - Documentation:  http://localhost:${PORT}/docs.html   ║
+║   - About Us:       http://localhost:${PORT}/about.html  ║
 ║                                                       ║
 ║   🔥 Note: Using Firebase Firestore (Data is persistent)  ║
 ║                                                       ║
