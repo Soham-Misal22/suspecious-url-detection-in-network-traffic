@@ -100,7 +100,7 @@ class UnsafeUrl {
             riskLevel,
             category,
             source,
-            firstDetected: new Date().toISOString(),
+            firstDetected: data.firstDetected || new Date().toISOString(),
             lastSeen: new Date().toISOString(),
             notes,
             blockedCount: 0

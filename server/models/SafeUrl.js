@@ -94,7 +94,7 @@ class SafeUrl {
             domain,
             category,
             source,
-            firstDetected: new Date().toISOString(),
+            firstDetected: data.firstDetected || new Date().toISOString(),
             lastSeen: new Date().toISOString(),
             notes
         };
