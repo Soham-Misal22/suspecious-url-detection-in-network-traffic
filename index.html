@@ -102,11 +102,42 @@
 
         <!-- Right Column - Animation -->
         <div class="animate-slide-right delay-200">
-          <div class="glass-card" style="padding: 2rem; text-align: center;">
-            <lottie-player src="https://lottie.host/8c7f5e3a-9b4f-4c3e-8f5a-2e3d4c5b6a7b/KJHgfDSwrl.json"
-              background="transparent" speed="1" style="width: 100%; height: 400px;" loop autoplay>
-            </lottie-player>
+          <div class="glass-card"
+            style="padding: 1rem; text-align: center; height: 400px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+
+            <!-- Image 1 -->
+            <img id="carousel-img-1" src="assets/images/WhatsApp Image 2025-12-06 at 12.48.30_18dfb06f.jpg"
+              alt="Security Dashboard"
+              style="max-width: 100%; max-height: 100%; border-radius: var(--radius-md); position: absolute; transition: opacity 1s ease-in-out; opacity: 1;">
+
+            <!-- Image 2 -->
+            <img id="carousel-img-2" src="assets/images/WhatsApp Image 2025-12-06 at 12.48.30_dab3f361.jpg"
+              alt="Security Analytics"
+              style="max-width: 100%; max-height: 100%; border-radius: var(--radius-md); position: absolute; transition: opacity 1s ease-in-out; opacity: 0;">
+
           </div>
+
+          <!-- Simple Loop Script -->
+          <script>
+            document.addEventListener('DOMContentLoaded', () => {
+              const img1 = document.getElementById('carousel-img-1');
+              const img2 = document.getElementById('carousel-img-2');
+              let showFirst = true;
+
+              setInterval(() => {
+                if (showFirst) {
+                  // Show Img 2, Hide Img 1
+                  img1.style.opacity = '0';
+                  img2.style.opacity = '1';
+                } else {
+                  // Show Img 1, Hide Img 2
+                  img1.style.opacity = '1';
+                  img2.style.opacity = '0';
+                }
+                showFirst = !showFirst;
+              }, 3000); // Change every 3 seconds
+            });
+          </script>
         </div>
 
       </div>
